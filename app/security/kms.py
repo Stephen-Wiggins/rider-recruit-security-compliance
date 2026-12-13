@@ -4,12 +4,11 @@ import base64
 import json
 import os
 import secrets
+import urllib.request
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
-
-import httpx
 
 
 @dataclass(frozen=True)
@@ -115,7 +114,10 @@ class HashiCorpVaultKMSProvider(KMSProvider):
     """
 
     def __init__(self, vault_addr: str, vault_token: str, key_name: str = "rider-pii-key") -> None:
-        self.vault_addr = vault_addr.rstrip("/")
+        cleaned = vault_addr.strip().rstrip("/")
+        if not cleaned.startswith(("https://", "http://")):
+            raise ValueError("vault_addr must use http:// or https:// scheme")
+        self.vault_addr = cleaned
         self.vault_token = vault_token
         self.key_name = key_name
 
@@ -123,13 +125,13 @@ class HashiCorpVaultKMSProvider(KMSProvider):
         return {"X-Vault-Token": self.vault_token}
 
     def _fetch_secret(self) -> dict[str, Any]:
-        resp = httpx.get(
+        req = urllib.request.Request(
             f"{self.vault_addr}/v1/secret/data/kms/{self.key_name}",
             headers=self._headers(),
-            timeout=5.0,
+            method="GET",
         )
-        resp.raise_for_status()
-        return resp.json()["data"]["data"]
+        with urllib.request.urlopen(req, timeout=5.0) as resp:  # nosec B310
+            return json.loads(resp.read().decode("utf-8"))["data"]["data"]
 
     def get_active_key(self) -> KeyMaterial:
         data = self._fetch_secret()
@@ -153,13 +155,15 @@ class HashiCorpVaultKMSProvider(KMSProvider):
         new_raw = secrets.token_bytes(32)
         data["keys"][next_ver] = base64.b64encode(new_raw).decode("ascii")
         data["active_version"] = next_ver
-        resp = httpx.post(
+        body = json.dumps({"data": data}).encode("utf-8")
+        req = urllib.request.Request(
             f"{self.vault_addr}/v1/secret/data/kms/{self.key_name}",
-            headers=self._headers(),
-            json={"data": data},
-            timeout=5.0,
+            data=body,
+            headers={**self._headers(), "Content-Type": "application/json"},
+            method="POST",
         )
-        resp.raise_for_status()
+        with urllib.request.urlopen(req, timeout=5.0):  # nosec B310
+            pass
         return KeyMaterial(version=next_ver, raw_key=new_raw)
 
     def list_versions(self) -> list[str]:

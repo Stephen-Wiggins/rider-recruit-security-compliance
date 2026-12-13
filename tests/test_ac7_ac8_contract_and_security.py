@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from app.services.webhook import sign_webhook_payload, verify_webhook_signature
+from scripts.check_licenses import evaluate_license_expression, resolve_runtime_packages
 
 
 def test_ac8_openapi_contract_v1_and_error_envelope(env_ctx):
@@ -52,3 +53,21 @@ def test_webhook_hmac_sha256_contract_v1():
     assert sig.startswith("sha256=")
     assert verify_webhook_signature(body, sig, secret="test-hmac-secret") is True
     assert verify_webhook_signature(body + " ", sig, secret="test-hmac-secret") is False
+
+
+def test_license_expression_evaluator_handles_compound_and_or_unknown():
+    # Allowed atomic & dual OR expressions
+    assert evaluate_license_expression("MIT")[0] is True
+    assert evaluate_license_expression("Apache-2.0 OR BSD-3-Clause")[0] is True
+    assert evaluate_license_expression("MIT AND BSD-3-Clause")[0] is True
+    # Mixed AND containing forbidden or non-allowlisted license MUST FAIL
+    assert evaluate_license_expression("MIT AND MPL-2.0")[0] is False
+    assert evaluate_license_expression("MIT AND GPL-3.0")[0] is False
+    assert evaluate_license_expression("Apache-2.0 AND LGPL-3.0")[0] is False
+    # UNKNOWN / empty MUST FAIL
+    assert evaluate_license_expression("UNKNOWN")[0] is False
+    assert evaluate_license_expression("")[0] is False
+    # Runtime dependency graph must NOT pull in certifi (MPL-2.0) or httpx
+    runtime = resolve_runtime_packages()
+    assert "certifi" not in runtime
+    assert "pg8000" in runtime

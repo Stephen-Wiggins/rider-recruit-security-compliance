@@ -20,11 +20,11 @@ dependencies = [
     "PyJWT>=2.10.0",
     "pg8000>=1.31.2",
     "redis>=5.2.0",
-    "httpx>=0.28.0",
 ]
 
 [project.optional-dependencies]
 dev = [
+    "httpx>=0.28.0",
     "pytest>=9.0.3",
     "pytest-cov>=6.0.0",
     "pip-audit>=2.10.0",

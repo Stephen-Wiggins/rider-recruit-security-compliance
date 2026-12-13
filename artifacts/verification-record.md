@@ -10,14 +10,14 @@ Exit code: `0`
 
 ```text
 platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0
-collected 11 items
+collected 12 items
 
-tests/test_ac1_vault_and_kms.py .                                        [  9%]
-tests/test_ac2_redactor.py ...                                           [ 36%]
-tests/test_ac3_ac6_rbac_and_scope.py ..                                  [ 54%]
-tests/test_ac4_audit_chain_and_alerts.py .                               [ 63%]
-tests/test_ac5_retention_and_rights.py ..                                [ 81%]
-tests/test_ac7_ac8_contract_and_security.py ..                           [100%]
+tests/test_ac1_vault_and_kms.py .                                        [  8%]
+tests/test_ac2_redactor.py ...                                           [ 33%]
+tests/test_ac3_ac6_rbac_and_scope.py ..                                  [ 50%]
+tests/test_ac4_audit_chain_and_alerts.py .                               [ 58%]
+tests/test_ac5_retention_and_rights.py ..                                [ 75%]
+tests/test_ac7_ac8_contract_and_security.py ...                          [100%]
 
 Name                             Stmts   Miss  Cover
 ----------------------------------------------------
@@ -35,8 +35,8 @@ app/services/retention.py          102     12    88%
 app/services/webhook.py             18      1    94%
 rider_pii_redactor/redactor.py     181     14    92%
 ----------------------------------------------------
-TOTAL                             1333    164    88%
-11 passed in 1.10s
+TOTAL                             1335    166    88%
+12 passed in 1.13s
 ```
 
 ## 2. 240 条合成样本 PII 脱敏评测（AC2）
@@ -63,7 +63,7 @@ $ .venv/bin/bandit -r app rider_pii_redactor -ll
 Test results: No issues identified. (Total lines: 2574, Medium: 0, High: 0)
 
 $ .venv/bin/python scripts/check_licenses.py
-LICENSE CHECK PASSED (38 runtime packages, zero UNKNOWN, zero GPL/AGPL/LGPL; inventory -> artifacts/runtime-licenses.md).
+LICENSE CHECK PASSED [RUNTIME GRAPH] (37 packages, zero UNKNOWN, zero GPL/AGPL/LGPL/MPL).
 ```
 
 ## 4. Docker Compose 真实 PostgreSQL 16 + Valkey 7.2 端到端冒烟测试

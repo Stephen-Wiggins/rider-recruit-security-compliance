@@ -8,8 +8,8 @@
 | 检查项 | 执行命令 | 结果 | 原始报告路径 |
 | :--- | :--- | :--- | :--- |
 | 依赖 CVE 扫描 | `pip-audit --local --skip-editable` | **0 个已知漏洞（0 High / 0 Critical）**（已将初扫检出的 `cryptography` 升级至 `>=46.0.7`、`starlette` 升级至 `>=1.1.0`、`pytest` 升级至 `>=9.0.3`） | `artifacts/pip-audit-report.json` |
-| Python SAST 静态安全审计 | `bandit -r app rider_pii_redactor -ll` | **0 Medium / 0 High / 0 `#nosec` 跳过**（覆盖 2,574 行代码） | `artifacts/bandit-report.json` |
-| 开源许可证合规扫描 | `python scripts/check_licenses.py` | **38/38 运行时分发包全文无截断核验合规**（禁止 UNKNOWN，仅 MIT / MIT-0 / Apache-2.0 / BSD / PSF-2.0；使用 `pg8000` BSD 驱动，**零 GPL / AGPL / LGPL**） | `artifacts/runtime-licenses.md` |
+| Python SAST 静态安全审计 | `bandit -r app rider_pii_redactor -ll` | **0 Medium / 0 High**（覆盖 2,576 行代码；`HashiCorpVaultKMSProvider` 强制校验 `http://`/`https://` 协议防 `file://` 滥用） | `artifacts/bandit-report.json` |
+| 开源许可证合规扫描 | `python scripts/check_licenses.py`（及 Docker 容器内 `--all-installed`） | **37/37 运行时依赖图 + 生产镜像全量核验合规**（SPDX `AND/OR` 严格求值、禁止 UNKNOWN、移除 `httpx`/`certifi` MPL-2.0，仅 MIT / MIT-0 / Apache-2.0 / BSD / PSF-2.0，**零 GPL / AGPL / LGPL / MPL**） | `artifacts/runtime-licenses.md` |
 
 ## 2. OWASP Top 10 (2021) 逐项自测清单
 

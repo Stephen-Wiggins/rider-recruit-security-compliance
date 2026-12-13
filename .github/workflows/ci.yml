@@ -38,9 +38,11 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install test client deps
-        run: pip install -e .
+        run: pip install -e ".[dev]"
       - name: Boot PostgreSQL 16 + Valkey 7.2 + Security Service via Docker Compose
         run: docker compose up -d --build
+      - name: Verify 100% of installed packages inside final production Docker image (zero skip)
+        run: docker compose exec -T security-service python scripts/check_licenses.py --all-installed
       - name: Run live E2E smoke test against PostgreSQL 16 & Valkey 7.2
         run: python scripts/smoke_e2e_docker.py
       - name: Tear down Docker Compose

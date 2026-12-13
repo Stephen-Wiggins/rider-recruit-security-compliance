@@ -20,7 +20,7 @@ python scripts/smoke_e2e_docker.py
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 
-# 1. 全量单元测试与覆盖率（AC1–AC8，11/11 全绿，行覆盖 88%）
+# 1. 全量单元测试与覆盖率（AC1–AC8，12/12 全绿，行覆盖 88%）
 pytest -v --cov=app --cov=rider_pii_redactor
 
 # 2. 240 条合成样本 PII 脱敏评测（AC2：手机/身份证 100%，姓名/地址 100%，误报率 0%）
@@ -67,5 +67,5 @@ from app.security.rbac import Role, require_roles, enforce_scope_or_403
 ## 技术栈与开源许可证声明
 
 - Python 3.12 + FastAPI + SQLAlchemy 2 + Alembic + `pg8000`（BSD-3-Clause）+ `cryptography`（Apache-2.0/BSD）+ `PyJWT`（MIT）+ `redis`（MIT）+ PostgreSQL 16（`pgvector/pgvector:pg16`）+ Valkey 7.2。
-- 全部 38 个运行时分发包经 `scripts/check_licenses.py` 全文无截断核验（禁止 UNKNOWN 与禁限许可），完整版本与许可证清单见 `artifacts/runtime-licenses.md`，**零 GPL / AGPL / LGPL 依赖**。
+- 全部 37 个运行时依赖（经 `scripts/check_licenses.py` 按真实依赖图 + 生产 Docker 容器 `--all-installed` 双重核验，支持 SPDX `AND/OR` 严格求值，零 `certifi`/MPL-2.0、零 `UNKNOWN`、**零 GPL / AGPL / LGPL**），完整清单见 `artifacts/runtime-licenses.md`。
 - 全部数据为 100% 合成虚构数据，零真实个人信息，零向境外大模型发送 PII。
