@@ -33,10 +33,10 @@ app/security/rbac.py               119     18    85%
 app/security/vault.py              116     17    85%
 app/services/retention.py          102     12    88%
 app/services/webhook.py             18      1    94%
-rider_pii_redactor/redactor.py     181     17    91%
+rider_pii_redactor/redactor.py     181     14    92%
 ----------------------------------------------------
-TOTAL                             1333    167    87%
-11 passed in 1.18s
+TOTAL                             1333    164    88%
+11 passed in 1.10s
 ```
 
 ## 2. 240 条合成样本 PII 脱敏评测（AC2）
@@ -63,7 +63,7 @@ $ .venv/bin/bandit -r app rider_pii_redactor -ll
 Test results: No issues identified. (Total lines: 2574, Medium: 0, High: 0)
 
 $ .venv/bin/python scripts/check_licenses.py
-LICENSE CHECK PASSED (43 runtime distributions, zero GPL/AGPL/LGPL).
+LICENSE CHECK PASSED (38 runtime packages, zero UNKNOWN, zero GPL/AGPL/LGPL; inventory -> artifacts/runtime-licenses.md).
 ```
 
 ## 4. Docker Compose 真实 PostgreSQL 16 + Valkey 7.2 端到端冒烟测试

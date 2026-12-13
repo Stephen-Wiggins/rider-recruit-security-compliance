@@ -74,6 +74,7 @@ def evaluate(dataset_path: Path, report_path: Path | None = None) -> dict:
 
     report = {
         "total_samples": len(samples),
+        "unique_samples": len({item["text"] for item in samples}),
         "hard_negative_samples": neg_total,
         "restore_failures": restore_failures,
         "per_entity": summary,
@@ -99,7 +100,7 @@ def evaluate(dataset_path: Path, report_path: Path | None = None) -> dict:
         thresholds = {
             "手机号": "100%",
             "身份证号": "100%",
-            "银行卡号": "高召回",
+            "银行卡号": "100%",
             "姓名": "≥95%",
             "详细地址": "≥95%",
         }
@@ -119,9 +120,11 @@ def main() -> None:
     print(json.dumps(rep, ensure_ascii=False, indent=2))
     pe = rep["per_entity"]
     assert rep["total_samples"] >= 200, "Need >=200 samples"
+    assert rep["unique_samples"] == rep["total_samples"], "Samples must be unique"
     assert rep["restore_failures"] == 0, "Restore failed"
     assert pe["手机号"]["recall"] == 100.0, f"Phone recall {pe['手机号']['recall']} != 100%"
     assert pe["身份证号"]["recall"] == 100.0, f"ID recall {pe['身份证号']['recall']} != 100%"
+    assert pe["银行卡号"]["recall"] == 100.0, f"Bank card recall {pe['银行卡号']['recall']} != 100%"
     assert pe["姓名"]["recall"] >= 95.0, f"Name recall {pe['姓名']['recall']} < 95%"
     assert pe["详细地址"]["recall"] >= 95.0, f"Address recall {pe['详细地址']['recall']} < 95%"
     print("AC2 BENCHMARK PASSED!")

@@ -4322,121 +4322,121 @@
   {
     "id": "S221",
     "category": "hard_negative_no_pii",
-    "text": "请问全职骑手每单单价是多少？保底工资 6500-9000 元吗？（参考批次 #202620）",
+    "text": "雨雪天气每单有额外 1.5 到 3 元的天气补贴吗？",
     "expected": []
   },
   {
     "id": "S222",
     "category": "hard_negative_no_pii",
-    "text": "我想问一下没有健康证可以先面试再办理吗？（参考批次 #202621）",
+    "text": "装备押金离职时多久退还？需要保持装备完好吗？",
     "expected": []
   },
   {
     "id": "S223",
     "category": "hard_negative_no_pii",
-    "text": "站点编号 ST-2026001 明天上午 10:00 还有面试名额吗？（参考批次 #202622）",
+    "text": "午高峰是 11:00 到 13:30，晚高峰是 17:30 到 20:00 吗？",
     "expected": []
   },
   {
     "id": "S224",
     "category": "hard_negative_no_pii",
-    "text": "我大概下个月 15 号可以入职，之前送过两年外卖。（参考批次 #202623）",
+    "text": "新手前两周有派单保护和老骑手带跑吗？",
     "expected": []
   },
   {
     "id": "S225",
     "category": "hard_negative_no_pii",
-    "text": "请问电动车可以租吗？每月租金 399 元包含换电吗？（参考批次 #202624）",
+    "text": "请问商业保险是每天第一单自动扣 3 元吗？",
     "expected": []
   },
   {
     "id": "S226",
     "category": "hard_negative_no_pii",
-    "text": "我们在朝阳区附近跑单，高峰期补贴每单加 2.5 元。（参考批次 #202625）",
+    "text": "如果改约到站面试时间，最晚提前几小时操作？",
     "expected": []
   },
   {
     "id": "S227",
     "category": "hard_negative_no_pii",
-    "text": "订单编号 2026121300018899 为什么没有计入本月奖励？（参考批次 #202626）",
+    "text": "我目前在读大三，寒假可以申请两个月短期兼职吗？",
     "expected": []
   },
   {
     "id": "S228",
     "category": "hard_negative_no_pii",
-    "text": "我想转人工客服咨询一下兼职排班时间。（参考批次 #202627）",
+    "text": "换电柜在商圈周边覆盖率高吗？每月换电套餐多少钱？",
     "expected": []
   },
   {
     "id": "S229",
     "category": "hard_negative_no_pii",
-    "text": "同意隐私政策 v1.0，请问信息保存期限是 90 天吗？（参考批次 #202628）",
+    "text": "请问每月 15 日发工资还是每周可提现一次？",
     "expected": []
   },
   {
     "id": "S230",
     "category": "hard_negative_no_pii",
-    "text": "如果我撤回授权，系统会立刻删除我的报名记录吗？（参考批次 #202629）",
+    "text": "骑手等级晋升需要每月完成至少 600 单且准时率达标吗？",
     "expected": []
   },
   {
     "id": "S231",
     "category": "hard_negative_no_pii",
-    "text": "高新区和天河区的招聘名额现在还剩 12 个。（参考批次 #202630）",
+    "text": "如果面试未通过，系统会不会把我的记录同步给其他站点？",
     "expected": []
   },
   {
     "id": "S232",
     "category": "hard_negative_no_pii",
-    "text": "面试需要带什么材料？需要穿工服吗？（参考批次 #202631）",
+    "text": "请问办理健康证的体检费用入职满一个月后可以报销吗？",
     "expected": []
   },
   {
     "id": "S233",
     "category": "hard_negative_no_pii",
-    "text": "请问周末兼职每天跑 4 小时大概能赚 180-260 元吗？（参考批次 #202632）",
+    "text": "我是从地铁站海报扫码进来的，渠道激励活动截止到月底吗？",
     "expected": []
   },
   {
     "id": "S234",
     "category": "hard_negative_no_pii",
-    "text": "本服务由 AI 助手提供，您可随时点击转人工。（参考批次 #202633）",
+    "text": "夜宵时段 22:00 以后单价大概会上浮 20% 到 30% 吗？",
     "expected": []
   },
   {
     "id": "S235",
     "category": "hard_negative_no_pii",
-    "text": "招聘专员回复说入职满 30 天发新人激励 800 元。（参考批次 #202634）",
+    "text": "没有自带两轮电动车的话，站点支持以租代购吗？",
     "expected": []
   },
   {
     "id": "S236",
     "category": "hard_negative_no_pii",
-    "text": "平台支持 vLLM、DeepSeek 和通义千问等国内模型接口。（参考批次 #202635）",
+    "text": "如果中途取消面试预约，名额会自动释放给其他求职者吗？",
     "expected": []
   },
   {
     "id": "S237",
     "category": "hard_negative_no_pii",
-    "text": "未录用候选人信息保留 90 天，对话原文保留 30 天。（参考批次 #202636）",
+    "text": "请问全职骑手每月可以排休 4 天，并且支持提前调休吗？",
     "expected": []
   },
   {
     "id": "S238",
     "category": "hard_negative_no_pii",
-    "text": "未成年人信息系统会在 24 小时内自动清理。（参考批次 #202637）",
+    "text": "系统会不会把我的聊天原文发给境外服务器处理？",
     "expected": []
   },
   {
     "id": "S239",
     "category": "hard_negative_no_pii",
-    "text": "审计日志采用 SHA-256 哈希链防篡改，保留不少于 6 个月。（参考批次 #202638）",
+    "text": "请问查看我的报名信息副本需要等待几个工作日？",
     "expected": []
   },
   {
     "id": "S240",
     "category": "hard_negative_no_pii",
-    "text": "站点距离 1.8 公里，步行约 22 分钟可到达。（参考批次 #202639）",
+    "text": "站点目前在招人数显示还有 8 个名额，明天下午方便去吗？",
     "expected": []
   }
 ]

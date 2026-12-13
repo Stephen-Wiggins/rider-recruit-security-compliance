@@ -35,10 +35,12 @@ def test_ac2_benchmark_240_samples_meets_recall_thresholds():
     root = Path(__file__).resolve().parent.parent
     report = evaluate(root / "datasets" / "pii_benchmark_240.json")
     assert report["total_samples"] >= 200
+    assert report["unique_samples"] == report["total_samples"]
     assert report["restore_failures"] == 0
     pe = report["per_entity"]
     assert pe["手机号"]["recall"] == 100.0
     assert pe["身份证号"]["recall"] == 100.0
+    assert pe["银行卡号"]["recall"] == 100.0
     assert pe["姓名"]["recall"] >= 95.0
     assert pe["详细地址"]["recall"] >= 95.0
     assert report["hard_negative_fpr_pct"] <= 5.0

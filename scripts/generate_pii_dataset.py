@@ -204,7 +204,7 @@ def build_dataset() -> list[dict]:
         })
         sid += 1
 
-    # 5) 40 hard-negative zero-PII samples (measure true False Positive Rate)
+    # 5) 40 completely unique hard-negative zero-PII samples (measure true False Positive Rate)
     hard_negatives = [
         "请问全职骑手每单单价是多少？保底工资 6500-9000 元吗？",
         "我想问一下没有健康证可以先面试再办理吗？",
@@ -226,18 +226,39 @@ def build_dataset() -> list[dict]:
         "未成年人信息系统会在 24 小时内自动清理。",
         "审计日志采用 SHA-256 哈希链防篡改，保留不少于 6 个月。",
         "站点距离 1.8 公里，步行约 22 分钟可到达。",
+        "雨雪天气每单有额外 1.5 到 3 元的天气补贴吗？",
+        "装备押金离职时多久退还？需要保持装备完好吗？",
+        "午高峰是 11:00 到 13:30，晚高峰是 17:30 到 20:00 吗？",
+        "新手前两周有派单保护和老骑手带跑吗？",
+        "请问商业保险是每天第一单自动扣 3 元吗？",
+        "如果改约到站面试时间，最晚提前几小时操作？",
+        "我目前在读大三，寒假可以申请两个月短期兼职吗？",
+        "换电柜在商圈周边覆盖率高吗？每月换电套餐多少钱？",
+        "请问每月 15 日发工资还是每周可提现一次？",
+        "骑手等级晋升需要每月完成至少 600 单且准时率达标吗？",
+        "如果面试未通过，系统会不会把我的记录同步给其他站点？",
+        "请问办理健康证的体检费用入职满一个月后可以报销吗？",
+        "我是从地铁站海报扫码进来的，渠道激励活动截止到月底吗？",
+        "夜宵时段 22:00 以后单价大概会上浮 20% 到 30% 吗？",
+        "没有自带两轮电动车的话，站点支持以租代购吗？",
+        "如果中途取消面试预约，名额会自动释放给其他求职者吗？",
+        "请问全职骑手每月可以排休 4 天，并且支持提前调休吗？",
+        "系统会不会把我的聊天原文发给境外服务器处理？",
+        "请问查看我的报名信息副本需要等待几个工作日？",
+        "站点目前在招人数显示还有 8 个名额，明天下午方便去吗？",
     ]
-    for i in range(40):
-        base = hard_negatives[i % len(hard_negatives)]
-        suffix = f"（参考批次 #{202600 + i}）" if i >= 20 else ""
+    assert len(hard_negatives) == 40
+    for base in hard_negatives:
         samples.append({
             "id": f"S{sid:03d}",
             "category": "hard_negative_no_pii",
-            "text": base + suffix,
+            "text": base,
             "expected": [],
         })
         sid += 1
 
+    assert len(samples) == 240
+    assert len({s["text"] for s in samples}) == 240, "All 240 samples must be distinct"
     return samples
 
 
