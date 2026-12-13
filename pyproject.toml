@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rider-recruit-security-compliance"
+version = "1.0.0"
+description = "Task 5/5: Data Security, PII Vault, Redactor SDK, RBAC, Tamper-Evident Audit, and PIPL Retention Service"
+requires-python = ">=3.12"
+license = {text = "MIT"}
+dependencies = [
+    "fastapi>=0.128.0",
+    "starlette>=1.1.0",
+    "uvicorn[standard]>=0.35.0",
+    "sqlalchemy>=2.0.40",
+    "alembic>=1.15.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.8.0",
+    "cryptography>=46.0.7",
+    "PyJWT>=2.10.0",
+    "pg8000>=1.31.2",
+    "redis>=5.2.0",
+    "httpx>=0.28.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0.3",
+    "pytest-cov>=6.0.0",
+    "pip-audit>=2.10.0",
+    "bandit>=1.8.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*", "rider_pii_redactor*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

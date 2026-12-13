@@ -1,0 +1,56 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: rider
+      POSTGRES_PASSWORD: rider_dev_password_change_me
+      POSTGRES_DB: rider_security
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rider -d rider_security"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  valkey:
+    image: valkey/valkey:7.2-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  security-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+pg8000://rider:rider_dev_password_change_me@postgres:5432/rider_security
+      REDIS_URL: redis://valkey:6379/0
+      KMS_PROVIDER: local_file
+      KMS_KEY_FILE: /data/kms_keys.json
+      JWT_SECRET: ${JWT_SECRET:-dev-only-jwt-secret-change-in-production-32bytes}
+      SESSION_TOKEN_SECRET: ${SESSION_TOKEN_SECRET:-dev-only-session-secret-change-in-production}
+      WEBHOOK_HMAC_SECRET: ${WEBHOOK_HMAC_SECRET:-dev-only-webhook-secret-change-in-production}
+      RETENTION_UNHIRED_DAYS: "90"
+      RETENTION_DIALOGUE_DAYS: "30"
+      RETENTION_MINOR_HOURS: "24"
+      RETENTION_AUDIT_DAYS: "185"
+    ports:
+      - "8000:8000"
+    volumes:
+      - kms_data:/data
+
+volumes:
+  pg_data:
+  kms_data:
